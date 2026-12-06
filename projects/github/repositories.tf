@@ -23,7 +23,7 @@ module "skills" {
 
   topics = [
     "ai", "agent", "skills", "plugin", "marketplace", "claude", "claude-code", 
-    "automation", "dev", "ops", "devops", "sre",
+    "automation", "dev", "infra", "ops", "devops", "sre",
   ]
 
   # Enable merge queue with default settings.
@@ -160,7 +160,20 @@ module "nix-config" {
   merge_queue = {}
 
   # Enable the required status checks.
-  required_checks = []
+  required_checks = [
+    {
+      context        = "Shell / Check"
+      integration_id = 15368
+    },
+    {
+      context        = "Nix / Evaluate"
+      integration_id = 15368
+    },
+    {
+      context        = "Nix / Lint"
+      integration_id = 15368
+    },
+  ]
 }
 
 module "compose" {
