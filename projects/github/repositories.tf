@@ -162,15 +162,15 @@ module "nix-config" {
   # Enable the required status checks.
   required_checks = [
     {
-      context        = "Shell / Check"
+      context        = "Check"
       integration_id = 15368
     },
     {
-      context        = "Nix / Evaluate"
+      context        = "Evaluate"
       integration_id = 15368
     },
     {
-      context        = "Nix / Lint"
+      context        = "Lint"
       integration_id = 15368
     },
   ]
