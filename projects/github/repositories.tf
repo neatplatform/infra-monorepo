@@ -76,7 +76,6 @@ module "actions" {
     "automation", "devops", "sre",
     "monorepo", "github", "action", "workflow",
     "go", "javascript", "ruby", "bash", "terraform", "kubernetes",
-    "renovate",
   ]
 
   # Enable merge queue with default settings.
@@ -127,7 +126,6 @@ module "infra-monorepo" {
     "automation", "devops", "sre",
     "monorepo", "infra-as-code", "terraform",
     "github", "aws", "google-cloud", "azure", "kubernetes",
-    "renovate",
   ]
 
   # Enable merge queue with default settings.
@@ -189,7 +187,6 @@ module "compose" {
     "dev", "testing",
     "database", "observability", "telemetry",
     "logging", "metrics", "tracing",
-    "renovate",
   ]
 }
 
@@ -235,7 +232,6 @@ module "go-github" {
   topics = [
     "github", "api", "rest", "graphql",
     "go", "package", "library", "client",
-    "renovate",
   ]
 
   # Declare repository secrets.
@@ -268,7 +264,6 @@ module "changelog" {
   topics = [
     "changelog", "github", "markdown",
     "go", "package", "library", "cli", "terminal",
-    "renovate",
   ]
 
   # Declare repository secrets.
@@ -346,7 +341,6 @@ module "mint-cli" {
     "automation", "devops", "sre",
     "scaffolding", "build", "release",
     "changelog", "semantic-versioning",
-    "renovate",
   ]
 
   # Declare repository secrets.
@@ -386,7 +380,6 @@ module "mint-templates" {
     "templates", "scaffolding",
     "automation", "devops", "sre",
     "monorepo", "http", "grpc", "go",
-    "renovate",
   ]
 
   # Declare repository secrets.
