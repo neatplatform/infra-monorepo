@@ -1,13 +1,10 @@
-remote.tfbackend:
-	@ echo 'token = ""' > remote.tfbackend;
+include ../../project.mk
 
-terraform.tfvars:
+
+# Hooks into the shared targets.
+
+terraform.tfvars: github-tfvars
+
+.PHONY: github-tfvars
+github-tfvars:
 	@ echo 'github_token = ""' > terraform.tfvars;
-
-.PHONY: init
-init:
-	terraform init -backend-config=remote.tfbackend
-
-.PHONY: clean
-clean:
-	@ rm -rf .terraform terraform.tfstate terraform.tfstate.backup

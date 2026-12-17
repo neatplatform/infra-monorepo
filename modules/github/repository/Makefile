@@ -1,3 +1,1 @@
-.PHONY: docs
-docs:
-	terraform-docs markdown table . > README.md
+include ../../../module.mk
