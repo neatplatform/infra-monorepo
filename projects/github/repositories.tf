@@ -202,8 +202,7 @@ module "craft" {
   archived    = false
 
   topics = [
-    "go", "package", "cli", "terminal",
-    "renovate",
+    "go", "package", "library", "cli", "terminal",
   ]
 
   # Declare repository secrets.
@@ -235,7 +234,7 @@ module "go-github" {
 
   topics = [
     "github", "api", "rest", "graphql",
-    "go", "package", "client",
+    "go", "package", "library", "client",
     "renovate",
   ]
 
@@ -268,7 +267,7 @@ module "changelog" {
 
   topics = [
     "changelog", "github", "markdown",
-    "go", "package", "cli", "terminal",
+    "go", "package", "library", "cli", "terminal",
     "renovate",
   ]
 
@@ -306,12 +305,11 @@ module "mint" {
 
   topics = [
     "mint",
-    "go", "library",
+    "go", "package", "library",
     "automation", "devops", "sre",
     "config", "testing",
     "observability", "telemetry",
     "logging", "metrics", "tracing",
-    "renovate",
   ]
 
   # Declare repository secrets.
@@ -400,11 +398,27 @@ module "mint-templates" {
   # Enable the required status checks.
   required_checks = [
     {
-      context        = "Call / Lint",
+      context        = "check-paths",
       integration_id = 15368,
     },
     {
-      context        = "Call / Test",
+      context        = "command-line-app / Lint",
+      integration_id = 15368,
+    },
+    {
+      context        = "command-line-app / Test",
+      integration_id = 15368,
+    },
+    {
+      context        = "command-line-app / Build",
+      integration_id = 15368,
+    },
+    {
+      context        = "library / Lint",
+      integration_id = 15368,
+    },
+    {
+      context        = "library / Test",
       integration_id = 15368,
     },
   ]
