@@ -75,7 +75,8 @@ module "actions" {
   topics = [
     "automation", "devops", "sre",
     "monorepo", "github", "action", "workflow",
-    "go", "javascript", "ruby", "bash", "terraform", "kubernetes",
+    "go", "javascript", "ruby", "bash",
+    "terraform", "compose", "kubernetes",
   ]
 
   # Enable merge queue with default settings.
@@ -185,8 +186,19 @@ module "compose" {
   topics = [
     "compose", "docker", "podman", "container",
     "dev", "testing",
-    "database", "observability", "telemetry",
-    "logging", "metrics", "tracing",
+    "database", "queue", "message-broker",
+    "observability", "telemetry", "logging", "metrics", "tracing",
+  ]
+
+  # Enable merge queue with default settings.
+  merge_queue = {}
+
+  # Enable the required status checks.
+  required_checks = [
+    {
+      context        = "check-paths",
+      integration_id = 15368,
+    },
   ]
 }
 
