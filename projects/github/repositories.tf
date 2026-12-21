@@ -161,6 +161,10 @@ module "nix-config" {
   # Enable the required status checks.
   required_checks = [
     {
+      context        = "check-paths",
+      integration_id = 15368,
+    },
+    {
       context        = "Check"
       integration_id = 15368
     },
