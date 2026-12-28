@@ -22,7 +22,7 @@ module "skills" {
   archived    = false
 
   topics = [
-    "ai", "agent", "skills", "plugin", "marketplace", "claude", "claude-code", 
+    "ai", "agent", "skills", "plugin", "marketplace", "claude", "claude-code",
     "automation", "dev", "infra", "ops", "devops", "sre",
   ]
 
@@ -33,32 +33,6 @@ module "skills" {
   required_checks = [
     {
       context        = "Validate"
-      integration_id = 15368
-    },
-  ]
-}
-
-module "renovate-config" {
-  source = "../../modules/github/repository"
-
-  name        = "renovate-config"
-  description = "Shareable config presets for Renovate"
-  visibility  = "public"
-  archived    = false
-
-  topics = [
-    "automation", "devops", "sre",
-    "go", "javascript",
-    "renovate",
-  ]
-
-  # Enable merge queue with default settings.
-  merge_queue = {}
-
-  # Enable the required status checks.
-  required_checks = [
-    {
-      context        = "Call / Validate"
       integration_id = 15368
     },
   ]
@@ -115,6 +89,26 @@ module "actions" {
   ]
 }
 
+module "make" {
+  source = "../../modules/github/repository"
+
+  name        = "make"
+  description = "Reusable Makefile targets, macros, and conventions shared across projects"
+  visibility  = "public"
+  archived    = false
+
+  topics = [
+    "automation", "devops", "sre",
+    "make", "makefile",
+  ]
+
+  # Enable merge queue with default settings.
+  merge_queue = {}
+
+  # Enable the required status checks.
+  required_checks = []
+}
+
 module "infra-monorepo" {
   source = "../../modules/github/repository"
 
@@ -161,19 +155,15 @@ module "nix-config" {
   # Enable the required status checks.
   required_checks = [
     {
-      context        = "check-paths",
-      integration_id = 15368,
-    },
-    {
       context        = "Check"
       integration_id = 15368
     },
     {
-      context        = "Evaluate"
+      context        = "Lint"
       integration_id = 15368
     },
     {
-      context        = "Lint"
+      context        = "Evaluate"
       integration_id = 15368
     },
   ]
@@ -200,7 +190,15 @@ module "compose" {
   # Enable the required status checks.
   required_checks = [
     {
-      context        = "check-paths",
+      context        = "database status",
+      integration_id = 15368,
+    },
+    {
+      context        = "observability status",
+      integration_id = 15368,
+    },
+    {
+      context        = "queue status",
       integration_id = 15368,
     },
   ]
@@ -407,28 +405,46 @@ module "mint-templates" {
   # Enable the required status checks.
   required_checks = [
     {
-      context        = "check-paths",
+      context        = "command-line-app status",
       integration_id = 15368,
     },
     {
-      context        = "command-line-app / Lint",
+      context        = "grpc-service status",
       integration_id = 15368,
     },
     {
-      context        = "command-line-app / Test",
+      context        = "grpc-service-layered status",
       integration_id = 15368,
     },
     {
-      context        = "command-line-app / Build",
+      context        = "library status",
       integration_id = 15368,
     },
+  ]
+}
+
+module "renovate-config" {
+  source = "../../modules/github/repository"
+
+  name        = "renovate-config"
+  description = "Shareable config presets for Renovate"
+  visibility  = "public"
+  archived    = false
+
+  topics = [
+    "automation", "devops", "sre",
+    "go", "javascript",
+    "renovate",
+  ]
+
+  # Enable merge queue with default settings.
+  merge_queue = {}
+
+  # Enable the required status checks.
+  required_checks = [
     {
-      context        = "library / Lint",
-      integration_id = 15368,
-    },
-    {
-      context        = "library / Test",
-      integration_id = 15368,
+      context        = "Call / Validate"
+      integration_id = 15368
     },
   ]
 }
